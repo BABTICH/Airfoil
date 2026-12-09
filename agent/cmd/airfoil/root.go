@@ -10,6 +10,7 @@ import (
 
 	"github.com/papitsho/airfoil/internal/config"
 	"github.com/papitsho/airfoil/internal/pipeline"
+	"github.com/papitsho/airfoil/internal/tui"
 )
 
 // version is overridden at build time:
@@ -45,6 +46,10 @@ func newRootCmd() *cobra.Command {
 			"writes markdown the static site renders.",
 		SilenceUsage:  true,
 		SilenceErrors: true,
+		Args:          cobra.NoArgs,
+		RunE: func(_ *cobra.Command, _ []string) error {
+			return tui.Run(a.cfg, verbose)
+		},
 
 		PersistentPreRunE: func(cmd *cobra.Command, _ []string) error {
 			// `version` must work before any config exists.
