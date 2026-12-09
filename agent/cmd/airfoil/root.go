@@ -30,6 +30,10 @@ type app struct {
 func (a *app) pipeline() *pipeline.Pipeline { return pipeline.New(a.cfg, a.log) }
 
 func newRootCmd() *cobra.Command {
+	// Allow double-clicking airfoil.exe in Windows Explorer to launch the TUI
+	// directly instead of showing Cobra's default mousetrap notice.
+	cobra.MousetrapHelpText = ""
+
 	var (
 		a         app
 		configDir string
@@ -48,6 +52,7 @@ func newRootCmd() *cobra.Command {
 		SilenceErrors: true,
 		Args:          cobra.NoArgs,
 		RunE: func(_ *cobra.Command, _ []string) error {
+			enlargeConsoleWindow()
 			return tui.Run(a.cfg, verbose)
 		},
 
