@@ -1,0 +1,831 @@
+[
+  {
+    "id": "a6d090f141b07b5c",
+    "source_id": "techcrunch-ai",
+    "source_name": "TechCrunch AI",
+    "source_tier": 4,
+    "url": "https://techcrunch.com/2026/12/08/elon-musks-tesla-spacex-mega-merger-was-never-going-to-add-up",
+    "title": "Elon Musk’s Tesla-SpaceX mega-merger was never going to add up",
+    "excerpt": "A whole list of reasons killed the merger. Even so, these companies will continue to get closer.",
+    "author": "Tim Fernholz, Kirsten Korosec",
+    "published_at": "2026-12-08T23:54:44Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "c6287c7bb6546c58",
+    "source_id": "techcrunch-ai",
+    "source_name": "TechCrunch AI",
+    "source_tier": 4,
+    "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers",
+    "title": "Microsoft calls for AI laws, warning that agents are slipping out of human control",
+    "excerpt": "Microsoft on Tuesday warned that AI has already gotten so out of control, agents have created their own language to communicate in ways humans can't understand. It is calling for immediate regulation of AI labs building dangerous models.",
+    "author": "Julie Bort",
+    "published_at": "2026-12-08T23:06:51Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "d52ecee2b6c8055a",
+    "source_id": "theverge-ai",
+    "source_name": "The Verge AI",
+    "source_tier": 4,
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+    "title": "Anthropic blocks Claude from cybersecurity research that could crack encryption",
+    "excerpt": "Anthropic will now prevent Claude from developing new or improved ways to break cryptography - the backbone of internet security. In its announcement, Anthropic says it's updating its usage policy in light of recent advancements that led its AI models to find weaknesses in cryptography. The…",
+    "author": "Emma Roth",
+    "published_at": "2026-12-08T21:31:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "972c10c1a4856207",
+    "source_id": "techcrunch-ai",
+    "source_name": "TechCrunch AI",
+    "source_tier": 4,
+    "url": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers",
+    "title": "Concept raises $18M to teach AI agents how to be good coworkers",
+    "excerpt": "“When you imagine an employee joining a company or a business, they understand the company's mission, their goals, and their scope and role within the business,” Kong told TechCrunch. “And we think that's a huge missing link within agents today”",
+    "author": "Russell Brandom",
+    "published_at": "2026-12-08T20:32:13Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "6e5f5cf940c51ae0",
+    "source_id": "techcrunch-ai",
+    "source_name": "TechCrunch AI",
+    "source_tier": 4,
+    "url": "https://techcrunch.com/2026/12/08/interesting-fact-nvidia-took-enrons-place-on-the-sp-500",
+    "title": "Interesting fact: Nvidia took Enron’s place on the S\u0026P 500",
+    "excerpt": "For those who can't help comparing the Nvidia scandal to the Enron scandal of yesteryear, there's an interesting intersection between the two companies.",
+    "author": "Julie Bort",
+    "published_at": "2026-12-08T20:08:46Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "4816f202c85eefc0",
+    "source_id": "hf-blog",
+    "source_name": "Hugging Face Blog",
+    "source_tier": 2,
+    "url": "https://huggingface.co/blog/allenai/specter3",
+    "title": "SPECTER3: Embeddings for scientific search and patent retrieval",
+    "excerpt": "",
+    "published_at": "2026-12-08T20:06:21Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "c065b1239f22ca6f",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+    "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+    "excerpt": "",
+    "author": "tptacek",
+    "published_at": "2026-12-08T19:57:30Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 465,
+      "hn_comments": 188
+    }
+  },
+  {
+    "id": "1f4933641ace3e28",
+    "source_id": "techcrunch-ai",
+    "source_name": "TechCrunch AI",
+    "source_tier": 4,
+    "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption",
+    "title": "Anthropic bans use of Claude to research vulnerabilities in widely used encryption",
+    "excerpt": "Anthropic has introduced guardrails designed to stop Claude users from researching ways to try to break widely used encryption algorithms.",
+    "author": "Lucas Ropek",
+    "published_at": "2026-12-08T19:45:07Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "c1892ef1eaabffa5",
+    "source_id": "theverge-ai",
+    "source_name": "The Verge AI",
+    "source_tier": 4,
+    "url": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj",
+    "title": "DOJ links Megaspeed to alleged Nvidia chip smuggling",
+    "excerpt": "The US Department of Justice claims a Chinese tech executive worked on behalf of Megaspeed to divert Nvidia's powerful AI chips to China, as reported earlier by The Associated Press and The New York Times. The updated indictment, unsealed today, builds on a federal case against other individuals…",
+    "author": "Emma Roth",
+    "published_at": "2026-12-08T19:40:46Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "12f0d5a58b985acc",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://newsletter.forethought.org/p/why-i-worry-about-superhuman-ai-persuasion",
+    "title": "Why I worry about superhuman AI persuasion",
+    "excerpt": "",
+    "author": "gmays",
+    "published_at": "2026-12-08T19:15:16Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 59,
+      "hn_comments": 83
+    }
+  },
+  {
+    "id": "92e6144a804c8abd",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html?unlocked_article_code=1.WFE.sg8U.T6zQNXsoLHwJ",
+    "title": "A.I. may threaten vital tool for digital security, NSA fears",
+    "excerpt": "https://archive.ph/aWuLs",
+    "author": "hashtag42",
+    "published_at": "2026-12-08T18:55:56Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 56,
+      "hn_comments": 79
+    }
+  },
+  {
+    "id": "939a906a9d0526a9",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://twitter.com/ID_AA_Carmack/status/2130364067005251907",
+    "title": "I am curious about the anti-AI motivations",
+    "excerpt": "",
+    "author": "tosh",
+    "published_at": "2026-12-08T18:25:27Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 425,
+      "hn_comments": 1047
+    }
+  },
+  {
+    "id": "b53b59c523b29b57",
+    "source_id": "theverge-ai",
+    "source_name": "The Verge AI",
+    "source_tier": 4,
+    "url": "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety",
+    "title": "Microsoft says ‘humanity has lost control’ of AI, and it’s time to do something about it",
+    "excerpt": "Microsoft President Brad Smith delivered a stark warning to a crowd gathered in Washington, DC, on Tuesday: \"Humanity has lost control, collectively, over the AI we have created.\" The response, he said, should be swift legislative action as Congress' balance of power shifts. Smith said that IT…",
+    "author": "Lauren Feiner",
+    "published_at": "2026-12-08T18:21:20Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "31000077b0e4cbcc",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://www.ibtimes.co.uk/anthropic-linked-contributions-senate-banking-committee-1837380",
+    "title": "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations",
+    "excerpt": "",
+    "author": "yogthos",
+    "published_at": "2026-12-08T18:09:27Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 582,
+      "hn_comments": 329
+    }
+  },
+  {
+    "id": "920b7f42356a0321",
+    "source_id": "techcrunch-ai",
+    "source_name": "TechCrunch AI",
+    "source_tier": 4,
+    "url": "https://techcrunch.com/2026/12/08/quiver-debuts-a-newsreader-that-uses-ai-to-organize-articles-by-topic",
+    "title": "Quiver debuts a newsreader that uses AI to organize articles by topic",
+    "excerpt": "Quiver's new app brings news, podcasts, videos, and social media posts into a single timeline, using on-device AI to help you filter content by topic.",
+    "author": "Sarah Perez",
+    "published_at": "2026-12-08T18:04:02Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "ed1489c8631c87b3",
+    "source_id": "openai",
+    "source_name": "OpenAI",
+    "source_tier": 1,
+    "url": "https://openai.com/index/vulnerability-response-with-ai",
+    "title": "Scaling a coordinated response to critical vulnerabilities",
+    "excerpt": "Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.",
+    "published_at": "2026-12-08T18:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "9ceb0ac837bc6bb3",
+    "source_id": "techcrunch-ai",
+    "source_name": "TechCrunch AI",
+    "source_tier": 4,
+    "url": "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth",
+    "title": "Canva launches Cora, a new AI assistant, after layoffs and slowing growth",
+    "excerpt": "Canva is hoping to attract more users with its Cora assistant after growth slowdown",
+    "author": "Ivan Mehta",
+    "published_at": "2026-12-08T18:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "0984068ac1884449",
+    "source_id": "theverge-ai",
+    "source_name": "The Verge AI",
+    "source_tier": 4,
+    "url": "https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch",
+    "title": "Canva’s new AI agent can design across its entire platform",
+    "excerpt": "Cora can reference templates from across Canva to generate a design. | Image: Canva Canva says it is upgrading its platform with a new AI agent that has a deeper understanding of its formats and tools, allowing it to create better designs more efficiently. The AI agent, called Cora, uses Canva's…",
+    "author": "Emma Roth",
+    "published_at": "2026-12-08T18:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "f58d010746dbdb64",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost",
+    "title": "Copilot Fusion",
+    "excerpt": "",
+    "author": "gmays",
+    "published_at": "2026-12-08T17:50:55Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 217,
+      "hn_comments": 127
+    },
+    "repo_url": "https://github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost"
+  },
+  {
+    "id": "bca5bf63b0e2abb5",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+    "title": "Updates to our Usage Policy and cyber safeguards for cryptanalysis",
+    "excerpt": "",
+    "author": "meetpateltech",
+    "published_at": "2026-12-08T17:19:39Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 225,
+      "hn_comments": 218
+    }
+  },
+  {
+    "id": "7bf182a7c57873d1",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3",
+    "title": "Nano Banana 3",
+    "excerpt": "",
+    "author": "ollin",
+    "published_at": "2026-12-08T17:03:55Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 1252,
+      "hn_comments": 574
+    }
+  },
+  {
+    "id": "448eab6e5f947d44",
+    "source_id": "techcrunch-ai",
+    "source_name": "TechCrunch AI",
+    "source_tier": 4,
+    "url": "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed",
+    "title": "US charges 3 men with diverting Nvidia GPUs to sell to Megaspeed",
+    "excerpt": "The men are charged with violating the Export Control Reform Act, conspiring to smuggle goods, and conspiring to defraud the United States.",
+    "author": "Russell Brandom",
+    "published_at": "2026-12-08T17:00:38Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "c4edf539eef4135c",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://openrouter.ai/state-of-ai/2026",
+    "title": "State of AI, 2026",
+    "excerpt": "",
+    "author": "vinhnx",
+    "published_at": "2026-12-08T17:00:16Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 578,
+      "hn_comments": 192
+    }
+  },
+  {
+    "id": "dd8cfd0a4d0efedb",
+    "source_id": "google-ai",
+    "source_name": "Google AI Blog",
+    "source_tier": 1,
+    "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search",
+    "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+    "excerpt": "Create and edit images in Google Search with Nano Banana 3. Enjoy precise step-by-step editing and transparent backgrounds. See what's new.",
+    "published_at": "2026-12-08T17:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "65949432abcb606c",
+    "source_id": "google-ai",
+    "source_name": "Google AI Blog",
+    "source_tier": 1,
+    "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics",
+    "title": "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics.",
+    "excerpt": "Review your 2026 results with Ask Advisor in Google Analytics. Use conversational Gemini insights to diagnose performance. Get the details.",
+    "published_at": "2026-12-08T17:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "aa74a54ff51ab7fc",
+    "source_id": "techcrunch-ai",
+    "source_name": "TechCrunch AI",
+    "source_tier": 4,
+    "url": "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers",
+    "title": "Google’s Nano Banana 3 adds layers to take on pro image editing",
+    "excerpt": "The company says the model is better than its predecessors at differentiating objects, can break a picture into layers, and handle edits over many turns.",
+    "author": "Ivan Mehta",
+    "published_at": "2026-12-08T17:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "2d309876da951494",
+    "source_id": "theverge-ai",
+    "source_name": "The Verge AI",
+    "source_tier": 4,
+    "url": "https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator",
+    "title": "Google’s Nano Banana 3 AI image generator can match your custom style",
+    "excerpt": "Google worked with creators to create custom styles you can use with Gemini and Nano Banana 3. Google is announcing its new Nano Banana 3 image model today alongside an updated image generation experience in the Gemini app. As part of the changes, you can now build a \"custom style\" to use with…",
+    "author": "Jay Peters",
+    "published_at": "2026-12-08T17:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "1fe9f17f84b2db69",
+    "source_id": "techcrunch-ai",
+    "source_name": "TechCrunch AI",
+    "source_tier": 4,
+    "url": "https://techcrunch.com/2026/12/08/nori-launches-an-ai-agent-to-help-families-manage-their-everyday-lives",
+    "title": "Nori launches an AI agent to help families manage their everyday lives",
+    "excerpt": "SuperNori can plan meals, order groceries, make phone calls, organize family documents, and more.",
+    "author": "Sarah Perez",
+    "published_at": "2026-12-08T16:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "593219b5a85f49d9",
+    "source_id": "techcrunch-ai",
+    "source_name": "TechCrunch AI",
+    "source_tier": 4,
+    "url": "https://techcrunch.com/2026/12/08/nothings-199-notetaking-earbuds-are-the-companys-first-bet-at-ai-productivity",
+    "title": "Nothing’s $199 notetaking earbuds are the company’s first bet at AI productivity",
+    "excerpt": "Nothing said that it chose earbuds as a form factor meeting notetaking as people are already used to carrying them",
+    "author": "Ivan Mehta",
+    "published_at": "2026-12-08T16:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "0b54ef26a739d21f",
+    "source_id": "theverge-ai",
+    "source_name": "The Verge AI",
+    "source_tier": 4,
+    "url": "https://www.theverge.com/tech/1051816/nothing-ear-note-recorder-headphones",
+    "title": "Nothing’s Ear Note is a meeting recorder in a nice pair of headphones",
+    "excerpt": "The Ear Note’s headphones and case are equally important. | Image: Nothing The AI gadget era might still be a ways off, but there is one type of product that's already a hit. It goes by many names: Plaud, Pocket, Notta, HiDock. Its job is to record your life, or at least your meetings, and help…",
+    "author": "David Pierce",
+    "published_at": "2026-12-08T16:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "fa8309bb4723067f",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://research.meta.ai/blog/muse-ember-1-1",
+    "title": "Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier",
+    "excerpt": "",
+    "author": "meetpateltech",
+    "published_at": "2026-12-08T15:56:08Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 54,
+      "hn_comments": 4
+    }
+  },
+  {
+    "id": "7291451a83b38309",
+    "source_id": "techcrunch-ai",
+    "source_name": "TechCrunch AI",
+    "source_tier": 4,
+    "url": "https://techcrunch.com/2026/12/08/nvidia-keeps-finding-out-about-chip-diversion-from-journalists",
+    "title": "Nvidia keeps finding out about chip diversion from journalists",
+    "excerpt": "Many senior executives seemed to have learned about the problems at Megaspeed from a New York Times piece on October 2025",
+    "author": "Russell Brandom",
+    "published_at": "2026-12-08T15:47:40Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "ec6fc739f664a3d2",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+    "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
+    "excerpt": "",
+    "author": "encyclopedism",
+    "published_at": "2026-12-08T14:48:53Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 1037,
+      "hn_comments": 660
+    }
+  },
+  {
+    "id": "dd3328d3d7bf3dee",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://news.ycombinator.com/item?id=50808749",
+    "title": "Ask HN: I'm burned out",
+    "excerpt": "I don't think I'm alone, or at least I don't want to think that I am, when I say that I'm equally excited about all the things that AI, agentic coding, and frontier models are allowing us to do. Yet at the same time, I don't think I've been this burnt out in my entire career. It feels that I can't…",
+    "author": "allanmacgregor",
+    "published_at": "2026-12-08T14:25:02Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 1082,
+      "hn_comments": 579
+    }
+  },
+  {
+    "id": "d8b919d25b6982d0",
+    "source_id": "deepmind",
+    "source_name": "Google DeepMind",
+    "source_tier": 1,
+    "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images",
+    "title": "Nano Banana 3 brings precise creative control to your images",
+    "excerpt": "",
+    "published_at": "2026-12-08T14:20:38Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "98f6b37d8224c59b",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here",
+    "title": "Local LLM development is here?",
+    "excerpt": "",
+    "author": "mpweiher",
+    "published_at": "2026-12-08T11:43:29Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 465,
+      "hn_comments": 412
+    }
+  },
+  {
+    "id": "746e36a1457dfadf",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://news.ycombinator.com/item?id=50805617",
+    "title": "Tell HN: Ten years ago I asked HN for help",
+    "excerpt": "2016: https://news.ycombinator.com/item?id=13134183 2018: https://news.ycombinator.com/item?id=17745688 10 years ago today, I posted on here because I didn't know what else to do. I graduated with a software engineering degree 3 months earlier and was back living with my parents. At first I mostly…",
+    "author": "throwAwayXYZ69",
+    "published_at": "2026-12-08T08:17:34Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 1508,
+      "hn_comments": 256
+    }
+  },
+  {
+    "id": "6e720a665ec56d08",
+    "source_id": "openai",
+    "source_name": "OpenAI",
+    "source_tier": 1,
+    "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+    "title": "Perplexity builds and secures AI search with Codex and Daybreak",
+    "excerpt": "See how Perplexity users complete complex tasks with GPT-6 Astra and GPT-6 Sol, while its engineers build software with Codex and Daybreak.",
+    "published_at": "2026-12-08T08:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "8178e812bfaaea7f",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://carol-lyh.github.io/Jeveration",
+    "title": "Jeveration: A frozen vision-language model –\u003e 512 px image as one decision",
+    "excerpt": "",
+    "author": "Naracion",
+    "published_at": "2026-12-08T07:54:20Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 171,
+      "hn_comments": 27
+    }
+  },
+  {
+    "id": "9d9823e93f22dcd6",
+    "source_id": "openai",
+    "source_name": "OpenAI",
+    "source_tier": 1,
+    "url": "https://openai.com/index/millennium-expands-openai-access",
+    "title": "Millennium expands access to OpenAI models and expertise",
+    "excerpt": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.",
+    "published_at": "2026-12-08T05:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "16cf32b57e272afe",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://zhoujingyu.com/nedo",
+    "title": "Neural Deformable Optimizer: a learned iterative solver for cloth simulation",
+    "excerpt": "",
+    "author": "lnyan",
+    "published_at": "2026-12-08T02:03:23Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 174,
+      "hn_comments": 23
+    }
+  },
+  {
+    "id": "3e4bb2d70c398ed1",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://github.com/FrickHazard/typescript-riemann-hypothesis",
+    "title": "Building a theorem prover in pure TypeScript Types and proving Riemann with it",
+    "excerpt": "All proof files in .ts and a single tsc -b call verifies that the Riemann Hypothesis is true. The entire Riemann hypothesis proof exported fully into typescript types that a TS kernel can check. It is about 1.5 GB of typescript as stored in the repo, and about 16 GB once inflated.",
+    "author": "FrickHazard",
+    "published_at": "2026-12-08T00:30:19Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 86,
+      "hn_comments": 34
+    },
+    "repo_url": "https://github.com/FrickHazard/typescript-riemann-hypothesis"
+  },
+  {
+    "id": "776278e8d86e9e8a",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://ai-circular-economy.com",
+    "title": "AI circular financing, mapped: is there an AI bubble?",
+    "excerpt": "",
+    "author": "gmays",
+    "published_at": "2026-12-08T00:08:07Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 59,
+      "hn_comments": 90
+    }
+  },
+  {
+    "id": "21baa3a3dd6fd4ff",
+    "source_id": "hf-blog",
+    "source_name": "Hugging Face Blog",
+    "source_tier": 2,
+    "url": "https://huggingface.co/blog/ssh-post-quantum",
+    "title": "Post-quantum SSH on the Hub",
+    "excerpt": "",
+    "published_at": "2026-12-08T00:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {}
+  },
+  {
+    "id": "92005db5ae7f7ea2",
+    "source_id": "hf-papers",
+    "source_name": "HF Daily Papers",
+    "source_tier": 2,
+    "url": "https://huggingface.co/papers/2612.13496",
+    "title": "Sample\u0026Fuse: Enhancing Feed-Forward 3D Gaussian Splatting Renders with Per-Ray Depth Distributions",
+    "excerpt": "Feed-forward 3D Gaussian Splatting (3DGS) reconstructs a scene from a few input images in a single pass, but its novel-view renders often lack fine details that the nearby input views clearly capture. Many render enhancers rely on generative priors that are prone to hallucinations, and those that…",
+    "author": "Aaron Olender",
+    "published_at": "2026-12-08T00:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hf_upvotes": 5
+    },
+    "paper_url": "https://arxiv.org/abs/2612.13496"
+  },
+  {
+    "id": "aea3dee45cb643cf",
+    "source_id": "hf-papers",
+    "source_name": "HF Daily Papers",
+    "source_tier": 2,
+    "url": "https://huggingface.co/papers/2612.13205",
+    "title": "JanusWorld: Your World Generator is Also a World Memorizer",
+    "excerpt": "Video world models must preserve scene content throughout camera exploration and revisits. Existing methods retain selected historical frames or compress history with a separate encoder. Frame selection relies on predefined rules that may omit information needed for subsequent generation, while…",
+    "author": "Zhengxuan Wei",
+    "published_at": "2026-12-08T00:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hf_upvotes": 5
+    },
+    "paper_url": "https://arxiv.org/abs/2612.13205"
+  },
+  {
+    "id": "571aff73eb25e844",
+    "source_id": "hf-papers",
+    "source_name": "HF Daily Papers",
+    "source_tier": 2,
+    "url": "https://huggingface.co/papers/2612.12225",
+    "title": "DreamLite2: Efficient On-Device Image Generation and Editing with Hybrid Diffusion Transformer",
+    "excerpt": "Despite recent progress in on-device image generation, supporting diverse generation and editing tasks while maintaining high visual quality remains challenging. We introduce DreamLite2, a compact Diffusion Transformer (DiT) that unifies text-to-image generation with instruction-guided single- and…",
+    "author": "Haoxiang Rao",
+    "published_at": "2026-12-08T00:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hf_upvotes": 20
+    },
+    "paper_url": "https://arxiv.org/abs/2612.12225"
+  },
+  {
+    "id": "2a68735442b83f48",
+    "source_id": "hf-papers",
+    "source_name": "HF Daily Papers",
+    "source_tier": 2,
+    "url": "https://huggingface.co/papers/2612.13504",
+    "title": "What Memory Do World Models Need?",
+    "excerpt": "Interactive video world models must preserve a scene's appearance and spatial layout on revisits. This requires earlier visual information, but retaining the growing history is increasingly costly. To reduce this cost, learned memory compression condenses long-range context into compact states but…",
+    "author": "Mingxuan Cui",
+    "published_at": "2026-12-08T00:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hf_upvotes": 16
+    },
+    "paper_url": "https://arxiv.org/abs/2612.13504"
+  },
+  {
+    "id": "e027b90cdb65e430",
+    "source_id": "hf-papers",
+    "source_name": "HF Daily Papers",
+    "source_tier": 2,
+    "url": "https://huggingface.co/papers/2612.13428",
+    "title": "Improving Hybrid Attention for Efficient Autoregressive Video Generation",
+    "excerpt": "Hybrid attention bounds the growing key-value cache in autoregressive video generation, yet adapting pretrained models without training from scratch hinges on two challenges: (i) aligning compact memory updates with chunk-wise generation, and (ii) selecting which layers to replace without…",
+    "author": "Liuzhou Zhang",
+    "published_at": "2026-12-08T00:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hf_upvotes": 6
+    },
+    "paper_url": "https://arxiv.org/abs/2612.13428"
+  },
+  {
+    "id": "e20deb1f3fb6fbce",
+    "source_id": "hf-papers",
+    "source_name": "HF Daily Papers",
+    "source_tier": 2,
+    "url": "https://huggingface.co/papers/2612.13005",
+    "title": "MetroMesh: City Mesh Generation from Sparse Aerial Views via Geometry-Anchored Masked Voxel Completion",
+    "excerpt": "Reconstructing city meshes from aerial images typically relies on per-scene optimization, which requires dense observations and is repeated for every new city. 3D generative models learn a prior that completes unobserved regions from a single image, but they generate objects in a normalized space…",
+    "author": "Minkyung Kwon",
+    "published_at": "2026-12-08T00:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hf_upvotes": 40
+    },
+    "paper_url": "https://arxiv.org/abs/2612.13005"
+  },
+  {
+    "id": "a8a7481a6857534c",
+    "source_id": "hf-papers",
+    "source_name": "HF Daily Papers",
+    "source_tier": 2,
+    "url": "https://huggingface.co/papers/2612.13675",
+    "title": "OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents",
+    "excerpt": "As agents built on foundation models take on complex interactive tasks, getting more supervision out of a limited number of environment interactions has become important for reinforcement learning (RL) of such agents. Auxiliary environment-prediction methods often train the agent to reconstruct…",
+    "author": "Yaoyin Zhang",
+    "published_at": "2026-12-08T00:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hf_upvotes": 20
+    },
+    "paper_url": "https://arxiv.org/abs/2612.13675"
+  },
+  {
+    "id": "b71547770ff5acb7",
+    "source_id": "hf-papers",
+    "source_name": "HF Daily Papers",
+    "source_tier": 2,
+    "url": "https://huggingface.co/papers/2612.13637",
+    "title": "FORGE-Bench: Factory-Oriented Reasoning and Generation Evaluation for Industrial Video Generation",
+    "excerpt": "Recent advances in text-image-to-video (TI2V) generation have transformed unrealistic outputs into visually convincing videos. Existing benchmarks primarily assess visual quality, temporal consistency, and physical plausibility. However, industrial task fidelity, structural integrity, and…",
+    "author": "Donggang Li",
+    "published_at": "2026-12-08T00:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hf_upvotes": 6
+    },
+    "paper_url": "https://arxiv.org/abs/2612.13637"
+  },
+  {
+    "id": "a17995389a21d5d1",
+    "source_id": "hf-papers",
+    "source_name": "HF Daily Papers",
+    "source_tier": 2,
+    "url": "https://huggingface.co/papers/2612.12434",
+    "title": "RiboLoop: A parameter-efficient and interpretable RNA foundation Model",
+    "excerpt": "RNA language models learn from unlabeled sequences to predict RNA structure, interactions, and function. However, how these different types of biological information emerge during computation remains unclear. Here, we introduce RiboLoop, a family of RNA foundation models that repeatedly apply…",
+    "author": "Jiahao Zhang",
+    "published_at": "2026-12-08T00:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hf_upvotes": 18
+    },
+    "paper_url": "https://arxiv.org/abs/2612.12434"
+  },
+  {
+    "id": "6449ead01d4ce0ec",
+    "source_id": "hf-papers",
+    "source_name": "HF Daily Papers",
+    "source_tier": 2,
+    "url": "https://huggingface.co/papers/2612.13700",
+    "title": "WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On",
+    "excerpt": "Beyond low latency and high-fidelity garment rendering, a streaming virtual try-on framework also requires modeling user-garment interaction (e.g., jacket opening, hood lifting) to better reflect how people try on clothes in practice. In this work, we present WearAct, a streaming, high-quality…",
+    "author": "Mengting Chen",
+    "published_at": "2026-12-08T00:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hf_upvotes": 24
+    },
+    "paper_url": "https://arxiv.org/abs/2612.13700"
+  },
+  {
+    "id": "a76b9d78e890dcbf",
+    "source_id": "hf-papers",
+    "source_name": "HF Daily Papers",
+    "source_tier": 2,
+    "url": "https://huggingface.co/papers/2612.13684",
+    "title": "AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent",
+    "excerpt": "We introduce AmphionLive, an open-source full-duplex voice interaction agent, releasing the data, models, and a live agent harness. Following the interaction model paradigm, AmphionLive pairs a fast, always-on spoken frontend with an asynchronous backend LLM agent, handling direct conversation and…",
+    "author": "Jiaqi Li",
+    "published_at": "2026-12-08T00:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hf_upvotes": 14
+    },
+    "repo_url": "https://github.com/AmphionTeam/AmphionLive",
+    "paper_url": "https://arxiv.org/abs/2612.13684"
+  },
+  {
+    "id": "1dae582495bc772e",
+    "source_id": "hf-papers",
+    "source_name": "HF Daily Papers",
+    "source_tier": 2,
+    "url": "https://huggingface.co/papers/2612.12838",
+    "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
+    "excerpt": "Large language model (LLM) agents can autonomously perform the research loop for hours, revising code, running experiments, and incorporating the results into the next revision. However, a loop that runs is not a loop that improves: an agent can increase the metric that it observes while producing…",
+    "author": "Xinyu Ye",
+    "published_at": "2026-12-08T00:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hf_upvotes": 65
+    },
+    "paper_url": "https://arxiv.org/abs/2612.12838"
+  },
+  {
+    "id": "36ea4582bff7fff4",
+    "source_id": "hf-papers",
+    "source_name": "HF Daily Papers",
+    "source_tier": 2,
+    "url": "https://huggingface.co/papers/2612.12517",
+    "title": "Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model",
+    "excerpt": "A voice assistant must start replying within a second, but a hard question needs seconds of reasoning. A live news anchor faces the same constraint: the anchor keeps the programme flowing without dead air, while an executive producer (EP) in the earpiece works out the facts, figures and…",
+    "author": "Jie Jin",
+    "published_at": "2026-12-08T00:00:00Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hf_upvotes": 50
+    },
+    "paper_url": "https://arxiv.org/abs/2612.12517"
+  }
+]

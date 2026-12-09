@@ -1,0 +1,98 @@
+[
+  {
+    "id": "505696335fa98c8c",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://davidbessis.substack.com/p/beyond-the-theorem-economy",
+    "title": "Beyond the Theorem Economy",
+    "excerpt": "Previous writing by David Bessis includes his article “The fall of the theorem economy” (https://davidbessis.substack.com/p/the-fall-of-the-theorem-economy) which was widely shared in mathematical circles. In this time of upheaval in mathematics (speaking as a mathematician myself) I find Bessis…",
+    "author": "jlev1",
+    "published_at": "2026-12-07T23:56:19Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 122,
+      "hn_comments": 42
+    }
+  },
+  {
+    "id": "86d19c19004e5efb",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://getfrostbyte.dev?via=hn",
+    "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
+    "excerpt": "Hi HN! I'm Thomas. I've been triyng to build and plan apps since I was 13 (I'm 22 now). I've tried using Trello, Notion, Linear and a few other tools, but none of them have really helped me turn my thoughts into something real. So, for the last 12 months I've been building Frostbyte to solve my…",
+    "author": "Skyfall106",
+    "published_at": "2026-12-07T23:38:36Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 56,
+      "hn_comments": 37
+    }
+  },
+  {
+    "id": "e0e03f2247270836",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://cohere.com/blog/transcribe-2",
+    "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+    "excerpt": "",
+    "author": "handfuloflight",
+    "published_at": "2026-12-07T19:49:54Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 443,
+      "hn_comments": 127
+    }
+  },
+  {
+    "id": "ed293eeb933cc4d3",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://www.githubstatus.com/incidents/53t083fsgv4t",
+    "title": "Disruption with GitHub Actions",
+    "excerpt": "",
+    "author": "damontal",
+    "published_at": "2026-12-07T19:30:37Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 110,
+      "hn_comments": 86
+    }
+  },
+  {
+    "id": "164d5225bb569c4d",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://www.thecityreporter.nyc/2026/12/07/google-classroom-public-schools-mamdani-kamar-samuels-technology",
+    "title": "NYC Schools Shut Off AI Features in Google Search: 'We Are Taking a Stand'",
+    "excerpt": "",
+    "author": "cdrnsf",
+    "published_at": "2026-12-07T18:47:02Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 118,
+      "hn_comments": 80
+    }
+  },
+  {
+    "id": "cc002c2bf9a00d55",
+    "source_id": "hn",
+    "source_name": "Hacker News",
+    "source_tier": 5,
+    "url": "https://news.ycombinator.com/item?id=50798828",
+    "title": "Thank You HN: Six Years of Mathematics",
+    "excerpt": "Six years ago, the HN comment https://news.ycombinator.com/item?id=22407624 inspired me to sign up for a mathematics module at the Open University, Milton Keynes, United Kingdom. I had a full-time job and had been away from formal education for 15 years. I took up the study of mathematics as a…",
+    "author": "susam",
+    "published_at": "2026-12-07T18:46:09Z",
+    "fetched_at": "2026-12-09T18:35:07.9726655Z",
+    "metrics": {
+      "hn_points": 1272,
+      "hn_comments": 168
+    }
+  }
+]
