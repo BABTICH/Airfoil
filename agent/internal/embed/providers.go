@@ -77,10 +77,10 @@ func (d *dims) get() int {
 	return d.n
 }
 
-// --- NVIDIA NIM -------------------------------------------------------------
+// --- OpenRouter -------------------------------------------------------------
 
-// nimEmbedder uses NVIDIA's OpenAI-compatible embeddings endpoint.
-type nimEmbedder struct {
+// openRouterEmbedder uses OpenRouter's OpenAI-compatible embeddings endpoint.
+type openRouterEmbedder struct {
 	client  *http.Client
 	baseURL string
 	apiKey  string
@@ -88,8 +88,8 @@ type nimEmbedder struct {
 	dims    dims
 }
 
-func newNIM(client *http.Client, baseURL, apiKey, model string) *nimEmbedder {
-	return &nimEmbedder{
+func newOpenRouterEmbedder(client *http.Client, baseURL, apiKey, model string) *openRouterEmbedder {
+	return &openRouterEmbedder{
 		client:  client,
 		baseURL: strings.TrimSuffix(baseURL, "/"),
 		apiKey:  apiKey,
@@ -97,15 +97,14 @@ func newNIM(client *http.Client, baseURL, apiKey, model string) *nimEmbedder {
 	}
 }
 
-func (n *nimEmbedder) Name() string    { return "nvidia_nim:" + n.model }
-func (n *nimEmbedder) Dimensions() int { return n.dims.get() }
+func (o *openRouterEmbedder) Name() string    { return "openrouter:" + o.model }
+func (o *openRouterEmbedder) Dimensions() int { return o.dims.get() }
 
-func (n *nimEmbedder) Embed(ctx context.Context, texts []string) ([][]float32, error) {
-	// NIM's retrieval endpoints reject large batches.
-	return embedBatches(ctx, texts, 32, n.embedBatch)
+func (o *openRouterEmbedder) Embed(ctx context.Context, texts []string) ([][]float32, error) {
+	return embedBatches(ctx, texts, 32, o.embedBatch)
 }
 
-func (n *nimEmbedder) embedBatch(ctx context.Context, texts []string) ([][]float32, error) {
+func (o *openRouterEmbedder) embedBatch(ctx context.Context, texts []string) ([][]float32, error) {
 	var resp struct {
 		Data []struct {
 			Index     int       `json:"index"`
@@ -113,38 +112,36 @@ func (n *nimEmbedder) embedBatch(ctx context.Context, texts []string) ([][]float
 		} `json:"data"`
 	}
 
-	// The NIM retrieval models are asymmetric and require input_type. Every
-	// item here is a document being compared against other documents, so they
-	// all go in as passages — using "query" for some would put them in a
-	// different part of the space and break the similarity comparison.
-	err := postJSON(ctx, n.client, n.baseURL+"/embeddings",
-		map[string]string{"Authorization": "Bearer " + n.apiKey},
+	err := postJSON(ctx, o.client, o.baseURL+"/embeddings",
+		map[string]string{
+			"Authorization": "Bearer " + o.apiKey,
+			"HTTP-Referer":  "https://github.com/papitsho/airfoil",
+			"X-Title":       "Airfoil",
+		},
 		map[string]any{
-			"model":           n.model,
+			"model":           o.model,
 			"input":           texts,
-			"input_type":      "passage",
 			"encoding_format": "float",
-			"truncate":        "END",
 		}, &resp)
 	if err != nil {
-		return nil, fmt.Errorf("nvidia_nim: %w", err)
+		return nil, fmt.Errorf("openrouter: %w", err)
 	}
 
 	// The API documents an index field; honour it rather than assuming order.
 	out := make([][]float32, len(resp.Data))
 	for _, d := range resp.Data {
 		if d.Index < 0 || d.Index >= len(out) {
-			return nil, fmt.Errorf("nvidia_nim: response index %d out of range", d.Index)
+			return nil, fmt.Errorf("openrouter: response index %d out of range", d.Index)
 		}
 		out[d.Index] = d.Embedding
 	}
 	for i, v := range out {
 		if v == nil {
-			return nil, fmt.Errorf("nvidia_nim: no vector for input %d", i)
+			return nil, fmt.Errorf("openrouter: no vector for input %d", i)
 		}
 	}
 	if len(out) > 0 {
-		n.dims.set(len(out[0]))
+		o.dims.set(len(out[0]))
 	}
 	return out, nil
 }

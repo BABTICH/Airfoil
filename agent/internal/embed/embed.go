@@ -1,8 +1,8 @@
 // Package embed turns item text into vectors for clustering.
 //
-// One hosted provider is supported: NVIDIA NIM. Providers produce
-// different dimensionalities and different similarity distributions, so the
-// clustering threshold is tuned per provider and the cache is keyed by model.
+// Only OpenRouter is supported. Models produce different dimensionalities and
+// different similarity distributions, so the clustering threshold is tuned per
+// model and the cache is keyed by model.
 //
 // Local models are deliberately not supported — the pipeline runs in CI, where
 // no local daemon exists.
@@ -36,11 +36,11 @@ func New(cfg *config.Config) (Embedder, error) {
 	client := &http.Client{Timeout: requestTimeout}
 
 	switch cfg.Embed.Provider {
-	case config.EmbedderNvidiaNIM:
-		if cfg.Embed.NIMKey == "" {
-			return nil, fmt.Errorf("embed: AIRFOIL_EMBEDDER=nvidia_nim requires NVIDIA_NIM_API_KEY")
+	case config.EmbedderOpenRouter:
+		if cfg.Embed.APIKey == "" {
+			return nil, fmt.Errorf("embed: AIRFOIL_EMBEDDER=openrouter requires OPENROUTER_API_KEY")
 		}
-		return newNIM(client, cfg.Embed.NIMBaseURL, cfg.Embed.NIMKey, cfg.Embed.NIMModel), nil
+		return newOpenRouterEmbedder(client, cfg.Embed.BaseURL, cfg.Embed.APIKey, cfg.Embed.EmbedModel), nil
 
 	default:
 		return nil, fmt.Errorf("embed: unknown provider %q", cfg.Embed.Provider)

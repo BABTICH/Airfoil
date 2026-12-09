@@ -62,13 +62,11 @@ type Chain struct {
 	log       *slog.Logger
 }
 
-// New builds the chain in the fallback order:
-// openrouter → nvidia_nim. Unconfigured providers are skipped rather
-// than attempted and failed.
+// New builds the OpenRouter provider when configured. Unconfigured providers
+// are skipped rather than attempted and failed.
 //
-// Every provider is a hosted API. There is no local fallback: the pipeline's
-// real home is CI, where no daemon is listening, and a local provider would
-// make the chain look healthier on a laptop than it is in production.
+// Only OpenRouter is used (no external fallback models, no local fallback):
+// the pipeline's real home is CI, where no daemon is listening.
 func New(cfg *config.Config, log *slog.Logger) *Chain {
 	var ps []Provider
 
@@ -81,11 +79,6 @@ func New(cfg *config.Config, log *slog.Logger) *Chain {
 				"HTTP-Referer": "https://github.com/papitsho/airfoil",
 				"X-Title":      "Airfoil",
 			}))
-	}
-	if cfg.LLM.NvidiaNIM.Configured() {
-		ps = append(ps, newOpenAICompatible(
-			"nvidia_nim", "https://integrate.api.nvidia.com/v1",
-			cfg.LLM.NvidiaNIM.APIKey, cfg.LLM.NvidiaNIM.Model, nil))
 	}
 	return &Chain{providers: ps, log: log}
 }

@@ -24,7 +24,7 @@ func TestParseDotEnvLine(t *testing.T) {
 		{"unquoted trailing comment", "FOO=bar # comment", "FOO", "bar", true},
 		{"hash without space is part of value", "FOO=bar#baz", "FOO", "bar#baz", true},
 		{"value contains equals", "FOO=a=b", "FOO", "a=b", true},
-		{"url value", "NVIDIA_NIM_BASE_URL=https://integrate.api.nvidia.com/v1", "NVIDIA_NIM_BASE_URL", "https://integrate.api.nvidia.com/v1", true},
+		{"url value", "OPENROUTER_BASE_URL=https://openrouter.ai/api/v1", "OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1", true},
 		{"reddit ua with slashes", "UA=airfoil/0.1 (by /u/someone)", "UA", "airfoil/0.1 (by /u/someone)", true},
 
 		{"blank", "", "", "", false},
@@ -63,7 +63,7 @@ func TestSaveDotEnv(t *testing.T) {
 
 	updates := map[string]string{
 		"FOO":                "new_bar",
-		"NVIDIA_NIM_API_KEY": "nvapi-test1234",
+		"OPENROUTER_API_KEY": "sk-or-test1234",
 	}
 
 	if err := SaveDotEnv(envPath, updates); err != nil {
@@ -73,12 +73,12 @@ func TestSaveDotEnv(t *testing.T) {
 	cfg := validConfig()
 	cfg.SyncEnv(updates)
 
-	if cfg.LLM.NvidiaNIM.APIKey != "nvapi-test1234" {
-		t.Errorf("cfg.LLM.NvidiaNIM.APIKey = %q, want %q", cfg.LLM.NvidiaNIM.APIKey, "nvapi-test1234")
+	if cfg.LLM.OpenRouter.APIKey != "sk-or-test1234" {
+		t.Errorf("cfg.LLM.OpenRouter.APIKey = %q, want %q", cfg.LLM.OpenRouter.APIKey, "sk-or-test1234")
 	}
 
 	envMap := cfg.AsEnvMap()
-	if envMap["NVIDIA_NIM_API_KEY"] != "nvapi-test1234" {
-		t.Errorf("envMap[NVIDIA_NIM_API_KEY] = %q, want %q", envMap["NVIDIA_NIM_API_KEY"], "nvapi-test1234")
+	if envMap["OPENROUTER_API_KEY"] != "sk-or-test1234" {
+		t.Errorf("envMap[OPENROUTER_API_KEY] = %q, want %q", envMap["OPENROUTER_API_KEY"], "sk-or-test1234")
 	}
 }

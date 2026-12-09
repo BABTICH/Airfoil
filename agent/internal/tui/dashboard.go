@@ -888,7 +888,6 @@ type providerStatus struct {
 func providerStatuses(cfg *config.Config) []providerStatus {
 	return []providerStatus{
 		{"openrouter", cfg.LLM.OpenRouter.Configured(), cfg.LLM.OpenRouter.Model},
-		{"nvidia_nim", cfg.LLM.NvidiaNIM.Configured(), cfg.LLM.NvidiaNIM.Model},
 	}
 }
 

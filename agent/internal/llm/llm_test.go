@@ -162,35 +162,26 @@ func TestChainAppliesPerAttemptTimeout(t *testing.T) {
 
 func TestNewSkipsUnconfiguredProviders(t *testing.T) {
 	cfg := &config.Config{LLM: config.LLMConfig{
-		NvidiaNIM:  config.ProviderCreds{APIKey: "k", Model: "m"}, // ready
-		OpenRouter: config.ProviderCreds{APIKey: "k"},             // no model
+		OpenRouter: config.ProviderCreds{APIKey: "k"}, // no model
+	}}
+
+	got := New(cfg, quietLogger()).Providers()
+	if len(got) != 0 {
+		t.Fatalf("providers = %d, want 0", len(got))
+	}
+}
+
+func TestNewUsesOnlyOpenRouter(t *testing.T) {
+	cfg := &config.Config{LLM: config.LLMConfig{
+		OpenRouter: config.ProviderCreds{APIKey: "k", Model: "o"},
 	}}
 
 	got := New(cfg, quietLogger()).Providers()
 	if len(got) != 1 {
 		t.Fatalf("providers = %d, want 1", len(got))
 	}
-	if !strings.HasPrefix(got[0].Name(), "nvidia_nim") {
-		t.Errorf("provider = %q, want the NIM one", got[0].Name())
-	}
-}
-
-func TestNewOrdersChainByFallbackPriority(t *testing.T) {
-	cfg := &config.Config{LLM: config.LLMConfig{
-		NvidiaNIM:  config.ProviderCreds{APIKey: "k", Model: "n"},
-		OpenRouter: config.ProviderCreds{APIKey: "k", Model: "o"},
-	}}
-
-	got := New(cfg, quietLogger()).Providers()
-	want := []string{"openrouter", "nvidia_nim"}
-
-	if len(got) != len(want) {
-		t.Fatalf("providers = %d, want %d", len(got), len(want))
-	}
-	for i, prefix := range want {
-		if !strings.HasPrefix(got[i].Name(), prefix) {
-			t.Errorf("provider %d = %q, want %s first", i, got[i].Name(), prefix)
-		}
+	if !strings.HasPrefix(got[0].Name(), "openrouter:") {
+		t.Errorf("provider = %q, want openrouter", got[0].Name())
 	}
 }
 
@@ -199,7 +190,7 @@ func TestNewIncludesNoLocalProvider(t *testing.T) {
 	// no daemon is listening, so a local fallback would look healthy on a
 	// laptop and fail in the only place that matters.
 	cfg := &config.Config{LLM: config.LLMConfig{
-		NvidiaNIM: config.ProviderCreds{APIKey: "k", Model: "m"},
+		OpenRouter: config.ProviderCreds{APIKey: "k", Model: "m"},
 	}}
 
 	for _, p := range New(cfg, quietLogger()).Providers() {

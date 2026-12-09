@@ -151,21 +151,21 @@ func (c *Config) SyncEnv(updates map[string]string) {
 	for k, v := range updates {
 		_ = os.Setenv(k, v)
 		switch k {
-		case "NVIDIA_NIM_API_KEY":
-			c.LLM.NvidiaNIM.APIKey = v
-			c.Embed.NIMKey = v
-		case "NVIDIA_NIM_MODEL":
-			c.LLM.NvidiaNIM.Model = v
 		case "OPENROUTER_API_KEY":
 			c.LLM.OpenRouter.APIKey = v
+			c.Embed.APIKey = v
+			c.Rerank.APIKey = v
 		case "OPENROUTER_MODEL":
 			c.LLM.OpenRouter.Model = v
 		case "AIRFOIL_EMBEDDER":
 			c.Embed.Provider = v
-		case "NVIDIA_NIM_EMBED_MODEL":
-			c.Embed.NIMModel = v
-		case "NVIDIA_NIM_BASE_URL":
-			c.Embed.NIMBaseURL = v
+		case "OPENROUTER_EMBED_MODEL":
+			c.Embed.EmbedModel = v
+		case "OPENROUTER_RERANK_MODEL":
+			c.Rerank.Model = v
+		case "OPENROUTER_BASE_URL":
+			c.Embed.BaseURL = v
+			c.Rerank.BaseURL = v
 		case "GITHUB_TOKEN":
 			c.Ingest.GitHubToken = v
 		case "REDDIT_USER_AGENT":
@@ -181,13 +181,12 @@ func (c *Config) SyncEnv(updates map[string]string) {
 // AsEnvMap returns a map of all configurable environment keys from the current Config.
 func (c *Config) AsEnvMap() map[string]string {
 	return map[string]string{
-		"NVIDIA_NIM_API_KEY":     c.LLM.NvidiaNIM.APIKey,
-		"NVIDIA_NIM_MODEL":       c.LLM.NvidiaNIM.Model,
-		"OPENROUTER_API_KEY":     c.LLM.OpenRouter.APIKey,
-		"OPENROUTER_MODEL":       c.LLM.OpenRouter.Model,
-		"AIRFOIL_EMBEDDER":       c.Embed.Provider,
-		"NVIDIA_NIM_EMBED_MODEL": c.Embed.NIMModel,
-		"NVIDIA_NIM_BASE_URL":    c.Embed.NIMBaseURL,
+		"OPENROUTER_API_KEY":      c.LLM.OpenRouter.APIKey,
+		"OPENROUTER_MODEL":        c.LLM.OpenRouter.Model,
+		"AIRFOIL_EMBEDDER":        c.Embed.Provider,
+		"OPENROUTER_EMBED_MODEL":  c.Embed.EmbedModel,
+		"OPENROUTER_RERANK_MODEL": c.Rerank.Model,
+		"OPENROUTER_BASE_URL":     c.Embed.BaseURL,
 		"GITHUB_TOKEN":           c.Ingest.GitHubToken,
 		"REDDIT_USER_AGENT":      c.Ingest.RedditUserAgent,
 		"SITE_URL":               c.SiteURL,

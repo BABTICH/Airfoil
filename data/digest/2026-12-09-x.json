@@ -1,0 +1,32 @@
+{
+  "posts": [
+    {
+      "text": "Six arXiv preprints converge on the same quantization problem: low-bit models decode cheaper per token but write longer reasoning traces, eating the gain.",
+      "url": ""
+    },
+    {
+      "text": "Six preprints: low-bit decoding is cheaper per token but reasoning traces run longer. Proposed fixes: think budgets, adaptive probe scheduling. https://arxiv.org/abs/2612.12635",
+      "url": "https://arxiv.org/abs/2612.12635"
+    },
+    {
+      "text": "Four RL post-training papers for agents: single-turn RLVR null result on small tool-use agents; outcome gains don't imply reliable reasoning. https://arxiv.org/abs/2612.11854",
+      "url": "https://arxiv.org/abs/2612.11854"
+    },
+    {
+      "text": "Twenty preprints: token-level hallucination attribution, fabrication detection from internal representations, 46,559 eval records harmonized. https://arxiv.org/abs/2612.12950",
+      "url": "https://arxiv.org/abs/2612.12950"
+    },
+    {
+      "text": "Five unlearning preprints: benchmarks inherit text-only protocols, final-model checks miss a stability gap, quantized llama.cpp loses it. https://arxiv.org/abs/2612.12945",
+      "url": "https://arxiv.org/abs/2612.12945"
+    },
+    {
+      "text": "Fourteen clinical-LLM preprints: simulated patients for multi-turn eval, benchmarks for medical agents, judge-based metrics for ambient scribes. https://arxiv.org/abs/2612.12583",
+      "url": "https://arxiv.org/abs/2612.12583"
+    },
+    {
+      "text": "Full digest: https://airfoil-kaio.vercel.app/",
+      "url": "https://airfoil-kaio.vercel.app/"
+    }
+  ]
+}

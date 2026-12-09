@@ -102,10 +102,10 @@ func TestProvidersPageSaveAndReload(t *testing.T) {
 	m.cfg = cfg
 
 	envPath := filepath.Join(cfg.ConfigDir, "..", ".env")
-	_ = os.WriteFile(envPath, []byte("NVIDIA_NIM_MODEL=old-model\n"), 0o644)
+	_ = os.WriteFile(envPath, []byte("OPENROUTER_MODEL=old-model\n"), 0o644)
 
 	p := newProvidersPage(cfg)
-	p.values["NVIDIA_NIM_MODEL"] = "meta/llama-3.3-70b-instruct"
+	p.values["OPENROUTER_MODEL"] = "meta-llama/llama-3.3-70b-instruct:free"
 	p.dirty = true
 
 	// Save with 's'
@@ -114,19 +114,19 @@ func TestProvidersPageSaveAndReload(t *testing.T) {
 	if p.dirty {
 		t.Error("expected dirty=false after save")
 	}
-	if m.cfg.LLM.NvidiaNIM.Model != "meta/llama-3.3-70b-instruct" {
-		t.Errorf("cfg model = %q, want 'meta/llama-3.3-70b-instruct'", m.cfg.LLM.NvidiaNIM.Model)
+	if m.cfg.LLM.OpenRouter.Model != "meta-llama/llama-3.3-70b-instruct:free" {
+		t.Errorf("cfg model = %q, want 'meta-llama/llama-3.3-70b-instruct:free'", m.cfg.LLM.OpenRouter.Model)
 	}
 
 	// Edit without saving and reload with 'r'
-	p.values["NVIDIA_NIM_MODEL"] = "temporary-model"
+	p.values["OPENROUTER_MODEL"] = "temporary-model"
 	p.dirty = true
 	p.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune{'r'}}, m)
 
 	if p.dirty {
 		t.Error("expected dirty=false after reload")
 	}
-	if p.values["NVIDIA_NIM_MODEL"] != "meta/llama-3.3-70b-instruct" {
-		t.Errorf("reloaded value = %q, want 'meta/llama-3.3-70b-instruct'", p.values["NVIDIA_NIM_MODEL"])
+	if p.values["OPENROUTER_MODEL"] != "meta-llama/llama-3.3-70b-instruct:free" {
+		t.Errorf("reloaded value = %q, want 'meta-llama/llama-3.3-70b-instruct:free'", p.values["OPENROUTER_MODEL"])
 	}
 }

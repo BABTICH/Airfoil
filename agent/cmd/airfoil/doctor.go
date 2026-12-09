@@ -16,6 +16,7 @@ import (
 	"github.com/papitsho/airfoil/internal/embed"
 	"github.com/papitsho/airfoil/internal/ingest"
 	"github.com/papitsho/airfoil/internal/llm"
+	"github.com/papitsho/airfoil/internal/rerank"
 )
 
 // newDoctorCmd reports whether the agent is configured well enough to run.
@@ -66,22 +67,25 @@ func runDoctor(ctx context.Context, w io.Writer, cfg *config.Config, ping bool) 
 	// Embedder.
 	fmt.Fprintf(w, "\nembedder %s\n", cfg.Embed.Provider)
 	switch cfg.Embed.Provider {
-	case config.EmbedderNvidiaNIM:
-		fmt.Fprintf(w, "  model    %s\n  api key  %s\n", cfg.Embed.NIMModel, present(cfg.Embed.NIMKey != ""))
-		if cfg.Embed.NIMKey == "" {
-			blocking = append(blocking, "AIRFOIL_EMBEDDER=nvidia_nim but NVIDIA_NIM_API_KEY is not set")
+	case config.EmbedderOpenRouter:
+		fmt.Fprintf(w, "  model    %s\n  api key  %s\n", cfg.Embed.EmbedModel, present(cfg.Embed.APIKey != ""))
+		if cfg.Embed.APIKey == "" {
+			blocking = append(blocking, "AIRFOIL_EMBEDDER=openrouter but OPENROUTER_API_KEY is not set")
 		}
 	}
 
-	// LLM chain, in fallback order.
-	fmt.Fprintln(w, "\nllm chain")
+	// Reranker.
+	fmt.Fprintf(w, "\nrerank %s\n", cfg.Rerank.Provider)
+	fmt.Fprintf(w, "  model    %s\n  api key  %s\n", cfg.Rerank.Model, present(cfg.Rerank.APIKey != ""))
+
+	// LLM provider.
+	fmt.Fprintln(w, "\nllm")
 	chain := []struct {
 		name string
 		ok   bool
 		note string
 	}{
 		{"openrouter", cfg.LLM.OpenRouter.Configured(), cfg.LLM.OpenRouter.Model},
-		{"nvidia_nim", cfg.LLM.NvidiaNIM.Configured(), cfg.LLM.NvidiaNIM.Model},
 	}
 	configured := 0
 	for _, p := range chain {
@@ -106,6 +110,9 @@ func runDoctor(ctx context.Context, w io.Writer, cfg *config.Config, ping bool) 
 
 	if ping {
 		if err := pingEmbedder(ctx, w, cfg); err != nil {
+			blocking = append(blocking, err.Error())
+		}
+		if err := pingReranker(ctx, w, cfg); err != nil {
 			blocking = append(blocking, err.Error())
 		}
 		if err := pingLLM(ctx, w, cfg); err != nil {
@@ -155,6 +162,33 @@ func pingEmbedder(ctx context.Context, w io.Writer, cfg *config.Config) error {
 		return fmt.Errorf("embedder %s returned no vector", provider.Name())
 	default:
 		fmt.Fprintf(w, "  ok    %s  %d dims in %s\n", provider.Name(), len(vectors[0]), took)
+		return nil
+	}
+}
+
+// pingReranker scores one short document to verify the rerank model is live.
+func pingReranker(ctx context.Context, w io.Writer, cfg *config.Config) error {
+	fmt.Fprintln(w, "\nrerank ping")
+
+	rr, err := rerank.New(cfg)
+	if err != nil {
+		fmt.Fprintf(w, "  FAIL  %v\n", err)
+		return fmt.Errorf("rerank %s: %w", cfg.Rerank.Provider, err)
+	}
+
+	started := time.Now()
+	scores, err := rr.Rerank(ctx, "airfoil doctor connectivity check", []string{"airfoil doctor document"})
+	took := time.Since(started).Round(time.Millisecond)
+
+	switch {
+	case err != nil:
+		fmt.Fprintf(w, "  FAIL  %s  %v\n", rr.Name(), err)
+		return fmt.Errorf("rerank %s unreachable: %w", rr.Name(), err)
+	case len(scores) != 1:
+		fmt.Fprintf(w, "  FAIL  %s  returned no score\n", rr.Name())
+		return fmt.Errorf("rerank %s returned no score", rr.Name())
+	default:
+		fmt.Fprintf(w, "  ok    %s  score %.3f in %s\n", rr.Name(), scores[0], took)
 		return nil
 	}
 }

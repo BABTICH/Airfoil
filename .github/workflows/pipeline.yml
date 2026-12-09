@@ -44,11 +44,12 @@ jobs:
 
       - name: Doctor
         env:
-          NVIDIA_NIM_API_KEY: ${{ secrets.NVIDIA_NIM_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          AIRFOIL_EMBEDDER: nvidia_nim
-          NVIDIA_NIM_EMBED_MODEL: nvidia/nemotron-3-embed-1b
+          AIRFOIL_EMBEDDER: openrouter
+          OPENROUTER_EMBED_MODEL: qwen/qwen3-embedding-8b
+          OPENROUTER_RERANK_MODEL: mongodb/rerank-2.5-lite
+          OPENROUTER_MODEL: deepseek/deepseek-v4.1-flash-1017
         # Ping providers and feeds before spending a run on them. This is
         # advisory: a single dead feed must not stop the pipeline, and R9
         # already aborts ingest if more than half the sources fail.
@@ -56,12 +57,13 @@ jobs:
 
       - name: Run pipeline
         env:
-          NVIDIA_NIM_API_KEY: ${{ secrets.NVIDIA_NIM_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REDDIT_USER_AGENT: ${{ vars.REDDIT_USER_AGENT || 'airfoil/0.1 (+https://github.com/papitsho/airfoil)' }}
-          AIRFOIL_EMBEDDER: nvidia_nim
-          NVIDIA_NIM_EMBED_MODEL: nvidia/nemotron-3-embed-1b
+          AIRFOIL_EMBEDDER: openrouter
+          OPENROUTER_EMBED_MODEL: qwen/qwen3-embedding-8b
+          OPENROUTER_RERANK_MODEL: mongodb/rerank-2.5-lite
+          OPENROUTER_MODEL: deepseek/deepseek-v4.1-flash-1017
           SITE_URL: ${{ vars.SITE_URL }}
         run: |
           if [ "${{ inputs.dry }}" = "true" ]; then
@@ -73,8 +75,8 @@ jobs:
       - name: Digest
         if: ${{ inputs.dry != true }}
         env:
-          NVIDIA_NIM_API_KEY: ${{ secrets.NVIDIA_NIM_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: deepseek/deepseek-v4.1-flash-1017
           SITE_URL: ${{ vars.SITE_URL }}
         # The digest is a convenience for a human to post later, so it must
         # never fail the run that produced the stories.
@@ -83,7 +85,7 @@ jobs:
       - name: Publish
         if: ${{ inputs.dry != true }}
         env:
-          AIRFOIL_EMBEDDER: nvidia_nim
+          AIRFOIL_EMBEDDER: openrouter
         run: |
           git config user.name  "airfoil[bot]"
           git config user.email "airfoil[bot]@users.noreply.github.com"

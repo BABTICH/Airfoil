@@ -45,9 +45,10 @@ type Result struct {
 	BuilderSignals  []string `json:"builder_signals,omitempty"`
 	HypeSignals     []string `json:"hype_signals,omitempty"`
 
-	AgeHours float64 `json:"age_hours"`
-	Decay    float64 `json:"decay"`
-	Raw      float64 `json:"raw"`
+	AgeHours    float64 `json:"age_hours"`
+	Decay       float64 `json:"decay"`
+	Raw         float64 `json:"raw"`
+	RerankScore float64 `json:"rerank_score,omitempty"`
 }
 
 // maxTags caps how many topic tags a story carries. The site renders them in a
@@ -126,6 +127,25 @@ func Rank(clusters []model.Cluster, sc config.Scoring, kw config.Keywords, now t
 	for _, c := range clusters {
 		out = append(out, Score(c, sc, kw, now))
 	}
+	sortResults(out)
+	return out
+}
+
+// ApplyRerank blends cross-encoder relevance scores (0..1) into the leading
+// prefix of results, updates tiers, and re-sorts the full slice.
+func ApplyRerank(results []Result, scores []float64, sc config.Scoring) {
+	n := min(len(results), len(scores))
+	for i := 0; i < n; i++ {
+		rel := clamp(scores[i], 0, 1)
+		results[i].RerankScore = rel
+		blended := 0.7*float64(results[i].Score) + 0.3*(rel*100)
+		results[i].Score = int(math.Round(clamp(blended, 0, 100)))
+		results[i].Tier = tierFor(results[i].Score, sc)
+	}
+	sortResults(results)
+}
+
+func sortResults(out []Result) {
 	sort.SliceStable(out, func(i, j int) bool {
 		a, b := out[i], out[j]
 		if a.Score != b.Score {
@@ -136,7 +156,6 @@ func Rank(clusters []model.Cluster, sc config.Scoring, kw config.Keywords, now t
 		}
 		return a.ClusterID < b.ClusterID
 	})
-	return out
 }
 
 // corpusOf builds the lowercased text every keyword is matched against.

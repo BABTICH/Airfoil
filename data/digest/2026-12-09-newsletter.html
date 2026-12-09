@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Airfoil — 2026-12-09</title>
+</head><body style="font-family:-apple-system,Segoe UI,sans-serif;max-width:640px;margin:0 auto;padding:24px;color:#111;line-height:1.5">
+<h1 style="font-size:20px;margin:0 0 4px">Airfoil</h1>
+<p style="color:#666;margin:0 0 24px;font-size:14px">Wednesday, 9 December 2026</p>
+<p style="font-size:16px;margin:0 0 32px">Today&#39;s stories are all preprints — five separate arXiv clusters, no single release. The common thread is measurement: clinical benchmarks, quantization&#39;s hidden cost in longer reasoning traces, hallucination attribution, reward specification, and unlearning evaluation. Across them, scores alone don&#39;t capture reliability.</p>
+<div style="margin:0 0 32px;padding:0 0 24px;border-bottom:1px solid #eee">
+<h2 style="font-size:17px;margin:0 0 8px">1. arXiv batch: clinical LLM benchmarks, simulated patients, medical agents <span style="color:#999;font-weight:normal;font-size:14px">53</span></h2>
+<p style="margin:0 0 12px">Fourteen arXiv preprints posted together cover clinical LLM evaluation rather than a single release. They propose simulated patients for multi-turn assessment, benchmarks for medical agent inquiry and biomedical coding agents, judge-based metrics for ambient scribes, and diagnostic-reasoning training from filtered traces. Others target multimodal clinical models and a biobank-scale genomic and phenotype foundation model. No shared system or result links them.</p>
+<ul style="margin:0 0 12px;padding-left:20px;color:#333">
+<li>Simulated patients benchmark multi-turn clinical inquiry, not static QA</li>
+<li>Judge-based metrics replace word error rate for ambient scribes</li>
+<li>Biomedical coding benchmark targets scientifically invalid results</li>
+</ul>
+<p style="margin:0;font-size:13px;color:#666">
+<a href="https://arxiv.org/abs/2612.12583" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2612.11759" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2612.12747" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2612.13360" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2509.24958" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2611.37309" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2612.12392" style="color:#0066cc">arXiv cs.AI</a> · <a href="https://arxiv.org/abs/2608.24237" style="color:#0066cc">arXiv cs.AI</a> · <a href="https://arxiv.org/abs/2604.04078" style="color:#0066cc">arXiv cs.AI</a> · <a href="https://arxiv.org/abs/2612.01540" style="color:#0066cc">arXiv cs.AI</a> · <a href="https://arxiv.org/abs/2612.11987" style="color:#0066cc">arXiv cs.LG</a> · <a href="https://arxiv.org/abs/2612.12226" style="color:#0066cc">arXiv cs.LG</a> · <a href="https://arxiv.org/abs/2608.03674" style="color:#0066cc">arXiv cs.LG</a> · <a href="https://arxiv.org/abs/2610.23952" style="color:#0066cc">arXiv cs.LG</a>
+</p>
+</div>
+<div style="margin:0 0 32px;padding:0 0 24px;border-bottom:1px solid #eee">
+<h2 style="font-size:17px;margin:0 0 8px">2. Six arXiv preprints target quantization&#39;s reasoning-length tradeoff <span style="color:#999;font-weight:normal;font-size:14px">53</span></h2>
+<p style="margin:0 0 12px">Six separate arXiv preprints, not one event, cluster around quantization efficiency. Three address a shared problem: low-bit models decode cheaper per token but generate longer reasoning traces, eroding the gain; proposed fixes include think budgets, risk-adaptive probe scheduling, and agent-driven recipe search. Others cover pseudo-random codebooks for vector quantization, a stochastic-computing mixed-precision accelerator, and NVFP4 training with activation residuals. All are preprints without peer review or reported deployment results.</p>
+<ul style="margin:0 0 12px;padding-left:20px;color:#333">
+<li>Quantized reasoning models spend extra tokens, offsetting decode savings</li>
+<li>Three papers propose budget, probe, or agent-search remedies</li>
+<li>Remaining papers cover codebooks, stochastic accelerators, NVFP4 training</li>
+</ul>
+<p style="margin:0;font-size:13px;color:#666">
+<a href="https://arxiv.org/abs/2612.12635" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2612.12957" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2612.12491" style="color:#0066cc">arXiv cs.AI</a> · <a href="https://arxiv.org/abs/2612.11878" style="color:#0066cc">arXiv cs.AI</a> · <a href="https://arxiv.org/abs/2612.12358" style="color:#0066cc">arXiv cs.AI</a> · <a href="https://arxiv.org/abs/2612.11732" style="color:#0066cc">arXiv cs.LG</a>
+</p>
+</div>
+<div style="margin:0 0 32px;padding:0 0 24px;border-bottom:1px solid #eee">
+<h2 style="font-size:17px;margin:0 0 8px">3. arXiv batch: hallucination detection, eval reproducibility, uncertainty <span style="color:#999;font-weight:normal;font-size:14px">52</span></h2>
+<p style="margin:0 0 12px">These 20 arXiv preprints share a publication date but describe separate studies, not one event. Recurring themes: attributing hallucination scores to specific tokens, detecting fabrication from internal representations, and questioning evaluation practice — including a harmonization of 46,559 evaluation records and work arguing uncertainty quantification is judged by downstream utility rather than error-detection accuracy alone. No single finding or release ties them together.</p>
+<ul style="margin:0 0 12px;padding-left:20px;color:#333">
+<li>No single event; 20 independent preprints posted the same day</li>
+<li>Hallucination work targets token-level attribution and internal representations</li>
+<li>Evaluation reproducibility and uncertainty utility questioned across papers</li>
+</ul>
+<p style="margin:0;font-size:13px;color:#666">
+<a href="https://arxiv.org/abs/2612.12950" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2612.12952" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2612.13589" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2612.11983" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2608.04570" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2609.34158" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2611.20003" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2612.10880" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2607.01313" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2608.08212" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2612.09855" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2612.12373" style="color:#0066cc">arXiv cs.AI</a> · <a href="https://arxiv.org/abs/2612.11906" style="color:#0066cc">arXiv cs.AI</a> · <a href="https://arxiv.org/abs/2612.12446" style="color:#0066cc">arXiv cs.AI</a> · <a href="https://arxiv.org/abs/2612.12651" style="color:#0066cc">arXiv cs.AI</a> · <a href="https://arxiv.org/abs/2611.39468" style="color:#0066cc">arXiv cs.AI</a> · <a href="https://arxiv.org/abs/2510.10645" style="color:#0066cc">arXiv cs.AI</a> · <a href="https://arxiv.org/abs/2512.23889" style="color:#0066cc">arXiv cs.AI</a> · <a href="https://arxiv.org/abs/2605.13801" style="color:#0066cc">arXiv cs.AI</a> · <a href="https://arxiv.org/abs/2606.29054" style="color:#0066cc">arXiv cs.LG</a>
+</p>
+</div>
+<div style="margin:0 0 32px;padding:0 0 24px;border-bottom:1px solid #eee">
+<h2 style="font-size:17px;margin:0 0 8px">4. Four arXiv papers probe reward design and RLVR limits for agents <span style="color:#999;font-weight:normal;font-size:14px">51</span></h2>
+<p style="margin:0 0 12px">Four arXiv papers examine reinforcement learning post-training for agents. One reports a controlled null result for single-turn RLVR on small tool-use agents; another finds outcome gains don&#39;t guarantee more reliable visible reasoning; a third surveys 38 practitioners on reward misalignment and presents debugging tools; a fourth argues multiple rewards need not be combined through weights. For builders, reward specification and verification remain the weak points, not just task scores.</p>
+<ul style="margin:0 0 12px;padding-left:20px;color:#333">
+<li>RLVR showed a null result on small tool-use agents</li>
+<li>Outcome gains don&#39;t imply more reliable reasoning traces</li>
+<li>Reward misalignment debugging tools target practitioner pain</li>
+</ul>
+<p style="margin:0;font-size:13px;color:#666">
+<a href="https://arxiv.org/abs/2612.11854" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2612.06002" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2612.11961" style="color:#0066cc">arXiv cs.AI</a> · <a href="https://arxiv.org/abs/2612.11922" style="color:#0066cc">arXiv cs.LG</a>
+</p>
+</div>
+<div style="margin:0 0 32px;padding:0 0 24px;border-bottom:1px solid #eee">
+<h2 style="font-size:17px;margin:0 0 8px">5. arXiv unlearning papers target evaluation gaps and quantized models <span style="color:#999;font-weight:normal;font-size:14px">51</span></h2>
+<p style="margin:0 0 12px">Five arXiv preprints on machine unlearning focus on measurement and robustness rather than new methods alone. One proposes decoupled-subtraction unlearning for text sequences to avoid degrading general tasks; others argue multimodal benchmarks inherit text-only protocols, that checking only the final model misses a stability gap, that unlearning can weaken in quantized llama.cpp copies, and offer a benchmark for association-level unlearning in contrastive encoders.</p>
+<ul style="margin:0 0 12px;padding-left:20px;color:#333">
+<li>Unlearning effects may not survive quantization in released llama.cpp copies</li>
+<li>Multimodal unlearning benchmarks inherit text-only evaluation protocols</li>
+<li>Decoupled-subtraction method aims to limit general-task degradation</li>
+</ul>
+<p style="margin:0;font-size:13px;color:#666">
+<a href="https://arxiv.org/abs/2612.12945" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2610.19613" style="color:#0066cc">arXiv cs.CL</a> · <a href="https://arxiv.org/abs/2612.13291" style="color:#0066cc">arXiv cs.LG</a> · <a href="https://arxiv.org/abs/2612.13071" style="color:#0066cc">arXiv cs.LG</a> · <a href="https://arxiv.org/abs/2603.26316" style="color:#0066cc">arXiv cs.LG</a>
+</p>
+</div>
+<p style="font-size:14px"><a href="https://airfoil-kaio.vercel.app/">Read more on Airfoil</a></p>
+</body></html>

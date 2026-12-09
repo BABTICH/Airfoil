@@ -11,9 +11,7 @@ import (
 	"time"
 )
 
-// openAICompatible speaks the /chat/completions shape used by both NVIDIA NIM
-// and OpenRouter. Only the base URL, key, model, and a few attribution headers
-// differ between them.
+// openAICompatible speaks the /chat/completions shape used by OpenRouter.
 type openAICompatible struct {
 	name    string
 	baseURL string

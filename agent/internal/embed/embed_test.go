@@ -141,11 +141,14 @@ func TestEmbedBatchesEmptyInput(t *testing.T) {
 
 // --- providers --------------------------------------------------------------
 
-func TestNIMEmbedder(t *testing.T) {
+func TestOpenRouterEmbedder(t *testing.T) {
 	var body map[string]any
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if got := r.Header.Get("Authorization"); got != "Bearer nim-key" {
+		if got := r.Header.Get("Authorization"); got != "Bearer or-key" {
 			t.Errorf("Authorization = %q, want the bearer token", got)
+		}
+		if got := r.Header.Get("HTTP-Referer"); got != "https://github.com/papitsho/airfoil" {
+			t.Errorf("HTTP-Referer = %q, want attribution header", got)
 		}
 		decodeJSON(t, r, &body)
 		w.Write([]byte(`{"data":[
@@ -155,7 +158,7 @@ func TestNIMEmbedder(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	e := newNIM(srv.Client(), srv.URL, "nim-key", "nvidia/nv-embedqa-e5-v5")
+	e := newOpenRouterEmbedder(srv.Client(), srv.URL, "or-key", "nvidia/nemotron-3.5-embed-1b:free")
 	got, err := e.Embed(context.Background(), []string{"a", "b"})
 	if err != nil {
 		t.Fatalf("Embed() = %v", err)
@@ -163,20 +166,17 @@ func TestNIMEmbedder(t *testing.T) {
 	if len(got) != 2 {
 		t.Fatalf("got %d vectors, want 2", len(got))
 	}
-
-	// The retrieval models are asymmetric; every item must go in as a passage
-	// or the vectors land in a different part of the space.
-	if body["input_type"] != "passage" {
-		t.Errorf("input_type = %v, want passage", body["input_type"])
-	}
-	if body["model"] != "nvidia/nv-embedqa-e5-v5" {
+	if body["model"] != "nvidia/nemotron-3.5-embed-1b:free" {
 		t.Errorf("model = %v", body["model"])
+	}
+	if _, hasInputType := body["input_type"]; hasInputType {
+		t.Errorf("unexpected NIM-only field input_type in OpenRouter request")
 	}
 }
 
 // The API documents an index field, so out-of-order responses must be honoured
 // rather than assumed away.
-func TestNIMEmbedderReordersByIndex(t *testing.T) {
+func TestOpenRouterEmbedderReordersByIndex(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte(`{"data":[
 			{"index":1,"embedding":[9,9]},
@@ -185,7 +185,7 @@ func TestNIMEmbedderReordersByIndex(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	got, err := newNIM(srv.Client(), srv.URL, "k", "m").Embed(context.Background(), []string{"first", "second"})
+	got, err := newOpenRouterEmbedder(srv.Client(), srv.URL, "k", "m").Embed(context.Background(), []string{"first", "second"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -194,13 +194,13 @@ func TestNIMEmbedderReordersByIndex(t *testing.T) {
 	}
 }
 
-func TestNIMEmbedderRejectsMissingVector(t *testing.T) {
+func TestOpenRouterEmbedderRejectsMissingVector(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte(`{"data":[{"index":0,"embedding":[1,1]}]}`))
 	}))
 	defer srv.Close()
 
-	_, err := newNIM(srv.Client(), srv.URL, "k", "m").Embed(context.Background(), []string{"a", "b"})
+	_, err := newOpenRouterEmbedder(srv.Client(), srv.URL, "k", "m").Embed(context.Background(), []string{"a", "b"})
 	if err == nil {
 		t.Fatal("Embed() = nil, want an error for the missing vector")
 	}
@@ -213,7 +213,7 @@ func TestProviderSurfacesHTTPError(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	_, err := newNIM(srv.Client(), srv.URL, "bad", "m").Embed(context.Background(), []string{"a"})
+	_, err := newOpenRouterEmbedder(srv.Client(), srv.URL, "bad", "m").Embed(context.Background(), []string{"a"})
 	if err == nil {
 		t.Fatal("Embed() = nil, want an auth error")
 	}

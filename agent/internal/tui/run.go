@@ -414,7 +414,7 @@ func (r *runPage) handleKey(msg tea.KeyMsg, m *Model) (tea.Cmd, bool) {
 
 		if s.needsLLM && !m.pipe.HasLLM() {
 			m.setError(fmt.Errorf(
-				"%s needs an LLM provider — set GEMINI_API_KEY, NVIDIA_NIM_API_KEY, or OPENROUTER_API_KEY",
+				"%s needs an LLM provider — set OPENROUTER_API_KEY",
 				s.name))
 			return nil, true
 		}

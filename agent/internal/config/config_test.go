@@ -20,7 +20,7 @@ func validConfig() *Config {
 			BuilderSignals: []string{"release"},
 			HypeSignals:    []string{"insane"},
 		},
-		Embed: EmbedConfig{Provider: EmbedderNvidiaNIM, NIMKey: "test-key"},
+		Embed: EmbedConfig{Provider: EmbedderOpenRouter, APIKey: "test-key"},
 	}
 }
 

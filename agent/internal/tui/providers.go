@@ -62,7 +62,7 @@ func providerRows() []providerRow {
 	}
 
 	return []providerRow{
-		{section: "OpenRouter (Primary LLM)"},
+		{section: "OpenRouter (LLM, Embedder & Reranker)"},
 		{
 			key:   "OPENROUTER_API_KEY",
 			label: "OpenRouter key",
@@ -71,36 +71,28 @@ func providerRows() []providerRow {
 		},
 		{
 			key:   "OPENROUTER_MODEL",
-			label: "primary model",
-			help:  "Primary LLM for synthesis (e.g. meta-llama/llama-3.3-70b-instruct:free)",
-		},
-
-		{section: "NVIDIA NIM (Fallback LLM & Embedder)"},
-		{
-			key:   "NVIDIA_NIM_API_KEY",
-			label: "NIM API key",
-			help:  "NVIDIA NIM API key (starts with nvapi-)",
-			mask:  true,
-		},
-		{
-			key:   "NVIDIA_NIM_MODEL",
-			label: "fallback model",
-			help:  "Fallback LLM for synthesis (e.g. meta/llama-3.3-70b-instruct)",
+			label: "LLM model",
+			help:  "OpenRouter LLM for synthesis (e.g. deepseek/deepseek-v4.1-flash-1017)",
 		},
 		{
 			key:   "AIRFOIL_EMBEDDER",
 			label: "embedder provider",
-			help:  "Vector embedding engine (nvidia_nim)",
+			help:  "Vector embedding engine (openrouter)",
 		},
 		{
-			key:   "NVIDIA_NIM_EMBED_MODEL",
+			key:   "OPENROUTER_EMBED_MODEL",
 			label: "embedder model",
-			help:  "Vector embedding model (e.g. nvidia/nv-embedqa-e5-v5)",
+			help:  "Vector embedding model (e.g. qwen/qwen3-embedding-8b)",
 		},
 		{
-			key:   "NVIDIA_NIM_BASE_URL",
-			label: "NIM base url",
-			help:  "NVIDIA NIM API base URL",
+			key:   "OPENROUTER_RERANK_MODEL",
+			label: "rerank model",
+			help:  "Cross-encoder reranker model (e.g. mongodb/rerank-2.5-lite)",
+		},
+		{
+			key:   "OPENROUTER_BASE_URL",
+			label: "OpenRouter base url",
+			help:  "OpenRouter API base URL",
 		},
 
 		{section: "Ingestion Credentials & Rate Limits"},

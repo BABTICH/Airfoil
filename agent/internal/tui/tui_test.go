@@ -65,6 +65,7 @@ func testConfig(t *testing.T) *config.Config {
 
 	t.Setenv("AIRFOIL_CONFIG_DIR", configDir)
 	t.Setenv("AIRFOIL_DATA_DIR", filepath.Join(dir, "data"))
+	t.Setenv("AIRFOIL_EMBEDDER", "openrouter")
 
 	cfg, err := config.Load(config.Options{ConfigDir: configDir, DataDir: filepath.Join(dir, "data")})
 	if err != nil {
@@ -897,7 +898,6 @@ func TestLLMStagesRefuseWithoutAProvider(t *testing.T) {
 	for _, name := range []string{"write", "digest"} {
 		t.Run(name, func(t *testing.T) {
 			m := testModel(t)
-			t.Setenv("NVIDIA_NIM_API_KEY", "")
 			t.Setenv("OPENROUTER_API_KEY", "")
 
 			key(m, "2")

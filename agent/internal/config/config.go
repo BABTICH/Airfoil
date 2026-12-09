@@ -22,6 +22,7 @@ type Config struct {
 
 	LLM    LLMConfig
 	Embed  EmbedConfig
+	Rerank RerankConfig
 	Ingest IngestConfig
 
 	Sources  []Source
@@ -29,14 +30,12 @@ type Config struct {
 	Keywords Keywords
 }
 
-// LLMConfig holds credentials and model IDs for the summarization chain.
+// LLMConfig holds credentials and model IDs for summarization via OpenRouter.
 // Model IDs live in env because free models rotate out.
 //
-// Every provider is a hosted API. Local models are deliberately not supported:
-// the pipeline runs in CI, where no daemon is listening, so a local fallback
-// would pass on a developer machine and fail in the only place that matters.
+// Only OpenRouter is supported (hosted API, no external fallback, no local
+// models): the pipeline runs in CI, where no daemon is listening.
 type LLMConfig struct {
-	NvidiaNIM  ProviderCreds
 	OpenRouter ProviderCreds
 }
 
@@ -53,27 +52,40 @@ func (p ProviderCreds) Configured() bool {
 
 // Embedder providers.
 const (
-	EmbedderNvidiaNIM = "nvidia_nim"
+	EmbedderOpenRouter = "openrouter"
 )
 
 // EmbedConfig selects and configures the embedding provider.
 //
-// Dimensionality differs per provider, and the clustering threshold is tuned
-// against one of them, so switching providers means retuning. The embedding
-// cache is keyed by model to keep vectors from two providers from mixing.
+// Dimensionality differs per model, and the clustering threshold is tuned
+// against one of them, so switching models means retuning. The embedding
+// cache is keyed by model to keep vectors from two models from mixing.
 type EmbedConfig struct {
-	Provider   string // nvidia_nim
-	NIMKey     string
-	NIMModel   string
-	NIMBaseURL string
+	Provider   string // openrouter
+	APIKey     string
+	EmbedModel string
+	BaseURL    string
 }
 
 // Model returns the model ID for the selected provider.
 func (e EmbedConfig) Model() string {
 	switch e.Provider {
 	default:
-		return e.NIMModel
+		return e.EmbedModel
 	}
+}
+
+// RerankConfig selects and configures the reranker model via OpenRouter.
+type RerankConfig struct {
+	Provider string // openrouter
+	APIKey   string
+	Model    string
+	BaseURL  string
+}
+
+// Configured reports whether the reranker has an API key and model.
+func (r RerankConfig) Configured() bool {
+	return r.APIKey != "" && r.Model != ""
 }
 
 // IngestConfig holds credentials the ingest adapters need.
@@ -176,21 +188,24 @@ func Load(opts Options) (*Config, error) {
 		SiteURL:    os.Getenv("SITE_URL"),
 
 		LLM: LLMConfig{
-			NvidiaNIM: ProviderCreds{
-				APIKey: os.Getenv("NVIDIA_NIM_API_KEY"),
-				Model:  firstNonEmpty(os.Getenv("NVIDIA_NIM_MODEL"), "meta/llama-3.3-70b-instruct"),
-			},
 			OpenRouter: ProviderCreds{
 				APIKey: os.Getenv("OPENROUTER_API_KEY"),
-				Model:  firstNonEmpty(os.Getenv("OPENROUTER_MODEL"), "meta-llama/llama-3.3-70b-instruct:free"),
+				Model:  firstNonEmpty(os.Getenv("OPENROUTER_MODEL"), "deepseek/deepseek-v4.1-flash-1017"),
 			},
 		},
 
 		Embed: EmbedConfig{
-			Provider:   firstNonEmpty(os.Getenv("AIRFOIL_EMBEDDER"), EmbedderNvidiaNIM),
-			NIMKey:     os.Getenv("NVIDIA_NIM_API_KEY"),
-			NIMModel:   firstNonEmpty(os.Getenv("NVIDIA_NIM_EMBED_MODEL"), "nvidia/nv-embedqa-e5-v5"),
-			NIMBaseURL: firstNonEmpty(os.Getenv("NVIDIA_NIM_BASE_URL"), "https://integrate.api.nvidia.com/v1"),
+			Provider:   firstNonEmpty(os.Getenv("AIRFOIL_EMBEDDER"), EmbedderOpenRouter),
+			APIKey:     os.Getenv("OPENROUTER_API_KEY"),
+			EmbedModel: firstNonEmpty(os.Getenv("OPENROUTER_EMBED_MODEL"), "qwen/qwen3-embedding-8b"),
+			BaseURL:    firstNonEmpty(os.Getenv("OPENROUTER_BASE_URL"), "https://openrouter.ai/api/v1"),
+		},
+
+		Rerank: RerankConfig{
+			Provider: EmbedderOpenRouter,
+			APIKey:   os.Getenv("OPENROUTER_API_KEY"),
+			Model:    firstNonEmpty(os.Getenv("OPENROUTER_RERANK_MODEL"), "mongodb/rerank-2.5-lite"),
+			BaseURL:  firstNonEmpty(os.Getenv("OPENROUTER_BASE_URL"), "https://openrouter.ai/api/v1"),
 		},
 
 		Ingest: IngestConfig{
@@ -269,10 +284,10 @@ func (c *Config) Validate() error {
 	// config without ever embedding. The key is required at the point of use,
 	// where embed.New reports it precisely, and doctor --ping proves it works.
 	switch c.Embed.Provider {
-	case EmbedderNvidiaNIM:
+	case EmbedderOpenRouter:
 	default:
 		problems = append(problems, fmt.Sprintf("AIRFOIL_EMBEDDER=%q: want %q",
-			c.Embed.Provider, EmbedderNvidiaNIM))
+			c.Embed.Provider, EmbedderOpenRouter))
 	}
 
 	if len(problems) > 0 {

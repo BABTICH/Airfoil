@@ -1,0 +1,111 @@
+AIRFOIL — Wednesday, 9 December 2026
+measurement gaps across arXiv preprints
+============================================================
+
+Today's stories are all preprints — five separate arXiv clusters, no single release. The common thread is measurement: clinical benchmarks, quantization's hidden cost in longer reasoning traces, hallucination attribution, reward specification, and unlearning evaluation. Across them, scores alone don't capture reliability.
+
+1. [53] arXiv batch: clinical LLM benchmarks, simulated patients, medical agents
+
+Fourteen arXiv preprints posted together cover clinical LLM evaluation rather than a single release. They propose simulated patients for multi-turn assessment, benchmarks for medical agent inquiry and biomedical coding agents, judge-based metrics for ambient scribes, and diagnostic-reasoning training from filtered traces. Others target multimodal clinical models and a biobank-scale genomic and phenotype foundation model. No shared system or result links them.
+
+   - Simulated patients benchmark multi-turn clinical inquiry, not static QA
+   - Judge-based metrics replace word error rate for ambient scribes
+   - Biomedical coding benchmark targets scientifically invalid results
+
+   arXiv cs.CL: https://arxiv.org/abs/2612.12583
+   arXiv cs.CL: https://arxiv.org/abs/2612.11759
+   arXiv cs.CL: https://arxiv.org/abs/2612.12747
+   arXiv cs.CL: https://arxiv.org/abs/2612.13360
+   arXiv cs.CL: https://arxiv.org/abs/2509.24958
+   arXiv cs.CL: https://arxiv.org/abs/2611.37309
+   arXiv cs.AI: https://arxiv.org/abs/2612.12392
+   arXiv cs.AI: https://arxiv.org/abs/2608.24237
+   arXiv cs.AI: https://arxiv.org/abs/2604.04078
+   arXiv cs.AI: https://arxiv.org/abs/2612.01540
+   arXiv cs.LG: https://arxiv.org/abs/2612.11987
+   arXiv cs.LG: https://arxiv.org/abs/2612.12226
+   arXiv cs.LG: https://arxiv.org/abs/2608.03674
+   arXiv cs.LG: https://arxiv.org/abs/2610.23952
+
+------------------------------------------------------------
+
+2. [53] Six arXiv preprints target quantization's reasoning-length tradeoff
+
+Six separate arXiv preprints, not one event, cluster around quantization efficiency. Three address a shared problem: low-bit models decode cheaper per token but generate longer reasoning traces, eroding the gain; proposed fixes include think budgets, risk-adaptive probe scheduling, and agent-driven recipe search. Others cover pseudo-random codebooks for vector quantization, a stochastic-computing mixed-precision accelerator, and NVFP4 training with activation residuals. All are preprints without peer review or reported deployment results.
+
+   - Quantized reasoning models spend extra tokens, offsetting decode savings
+   - Three papers propose budget, probe, or agent-search remedies
+   - Remaining papers cover codebooks, stochastic accelerators, NVFP4 training
+
+   arXiv cs.CL: https://arxiv.org/abs/2612.12635
+   arXiv cs.CL: https://arxiv.org/abs/2612.12957
+   arXiv cs.AI: https://arxiv.org/abs/2612.12491
+   arXiv cs.AI: https://arxiv.org/abs/2612.11878
+   arXiv cs.AI: https://arxiv.org/abs/2612.12358
+   arXiv cs.LG: https://arxiv.org/abs/2612.11732
+
+------------------------------------------------------------
+
+3. [52] arXiv batch: hallucination detection, eval reproducibility, uncertainty
+
+These 20 arXiv preprints share a publication date but describe separate studies, not one event. Recurring themes: attributing hallucination scores to specific tokens, detecting fabrication from internal representations, and questioning evaluation practice — including a harmonization of 46,559 evaluation records and work arguing uncertainty quantification is judged by downstream utility rather than error-detection accuracy alone. No single finding or release ties them together.
+
+   - No single event; 20 independent preprints posted the same day
+   - Hallucination work targets token-level attribution and internal representations
+   - Evaluation reproducibility and uncertainty utility questioned across papers
+
+   arXiv cs.CL: https://arxiv.org/abs/2612.12950
+   arXiv cs.CL: https://arxiv.org/abs/2612.12952
+   arXiv cs.CL: https://arxiv.org/abs/2612.13589
+   arXiv cs.CL: https://arxiv.org/abs/2612.11983
+   arXiv cs.CL: https://arxiv.org/abs/2608.04570
+   arXiv cs.CL: https://arxiv.org/abs/2609.34158
+   arXiv cs.CL: https://arxiv.org/abs/2611.20003
+   arXiv cs.CL: https://arxiv.org/abs/2612.10880
+   arXiv cs.CL: https://arxiv.org/abs/2607.01313
+   arXiv cs.CL: https://arxiv.org/abs/2608.08212
+   arXiv cs.CL: https://arxiv.org/abs/2612.09855
+   arXiv cs.AI: https://arxiv.org/abs/2612.12373
+   arXiv cs.AI: https://arxiv.org/abs/2612.11906
+   arXiv cs.AI: https://arxiv.org/abs/2612.12446
+   arXiv cs.AI: https://arxiv.org/abs/2612.12651
+   arXiv cs.AI: https://arxiv.org/abs/2611.39468
+   arXiv cs.AI: https://arxiv.org/abs/2510.10645
+   arXiv cs.AI: https://arxiv.org/abs/2512.23889
+   arXiv cs.AI: https://arxiv.org/abs/2605.13801
+   arXiv cs.LG: https://arxiv.org/abs/2606.29054
+
+------------------------------------------------------------
+
+4. [51] Four arXiv papers probe reward design and RLVR limits for agents
+
+Four arXiv papers examine reinforcement learning post-training for agents. One reports a controlled null result for single-turn RLVR on small tool-use agents; another finds outcome gains don't guarantee more reliable visible reasoning; a third surveys 38 practitioners on reward misalignment and presents debugging tools; a fourth argues multiple rewards need not be combined through weights. For builders, reward specification and verification remain the weak points, not just task scores.
+
+   - RLVR showed a null result on small tool-use agents
+   - Outcome gains don't imply more reliable reasoning traces
+   - Reward misalignment debugging tools target practitioner pain
+
+   arXiv cs.CL: https://arxiv.org/abs/2612.11854
+   arXiv cs.CL: https://arxiv.org/abs/2612.06002
+   arXiv cs.AI: https://arxiv.org/abs/2612.11961
+   arXiv cs.LG: https://arxiv.org/abs/2612.11922
+
+------------------------------------------------------------
+
+5. [51] arXiv unlearning papers target evaluation gaps and quantized models
+
+Five arXiv preprints on machine unlearning focus on measurement and robustness rather than new methods alone. One proposes decoupled-subtraction unlearning for text sequences to avoid degrading general tasks; others argue multimodal benchmarks inherit text-only protocols, that checking only the final model misses a stability gap, that unlearning can weaken in quantized llama.cpp copies, and offer a benchmark for association-level unlearning in contrastive encoders.
+
+   - Unlearning effects may not survive quantization in released llama.cpp copies
+   - Multimodal unlearning benchmarks inherit text-only evaluation protocols
+   - Decoupled-subtraction method aims to limit general-task degradation
+
+   arXiv cs.CL: https://arxiv.org/abs/2612.12945
+   arXiv cs.CL: https://arxiv.org/abs/2610.19613
+   arXiv cs.LG: https://arxiv.org/abs/2612.13291
+   arXiv cs.LG: https://arxiv.org/abs/2612.13071
+   arXiv cs.LG: https://arxiv.org/abs/2603.26316
+
+------------------------------------------------------------
+
+Read more: https://airfoil-kaio.vercel.app/

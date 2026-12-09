@@ -18,6 +18,7 @@ import (
 	"github.com/papitsho/airfoil/internal/llm"
 	"github.com/papitsho/airfoil/internal/model"
 	"github.com/papitsho/airfoil/internal/publish"
+	"github.com/papitsho/airfoil/internal/rerank"
 	"github.com/papitsho/airfoil/internal/score"
 	"github.com/papitsho/airfoil/internal/store"
 	"github.com/papitsho/airfoil/internal/summarize"
@@ -281,12 +282,14 @@ type RankResult struct {
 	Duration time.Duration
 }
 
+const rerankQuery = "Significant AI model releases, open-source developer tools, research breakthroughs, engineering benchmarks, and major AI industry announcements relevant to builders."
+
 // Rank scores the clusters produced by Cluster and writes data/ranked.json.
 //
 // It does not write index.json. That file is served to the live site, and its
 // entries carry summaries that do not exist until the summarize stage has run —
 // publishing half-built entries would degrade a working site mid-pipeline.
-func (p *Pipeline) Rank(_ context.Context, opts Options) (RankResult, error) {
+func (p *Pipeline) Rank(ctx context.Context, opts Options) (RankResult, error) {
 	started := time.Now()
 
 	clusters, err := p.LoadClusters()
@@ -299,6 +302,31 @@ func (p *Pipeline) Rank(_ context.Context, opts Options) (RankResult, error) {
 
 	sc := p.cfg.Scoring
 	results := score.Rank(clusters, sc, p.cfg.Keywords, time.Now().UTC())
+
+	if p.cfg.Rerank.Configured() && len(results) > 0 {
+		byID := make(map[string]model.Cluster, len(clusters))
+		for _, c := range clusters {
+			byID[c.ID] = c
+		}
+		limit := min(len(results), 100)
+		docs := make([]string, limit)
+		for i := 0; i < limit; i++ {
+			c := byID[results[i].ClusterID]
+			if len(c.Items) > 0 {
+				docs[i] = embed.Text(c.Items[0].Title, c.Items[0].Excerpt)
+			} else {
+				docs[i] = results[i].Title
+			}
+		}
+		if rr, err := rerank.New(p.cfg); err == nil {
+			p.log.Info("reranking", "provider", rr.Name(), "candidates", limit)
+			if scores, err := rr.Rerank(ctx, rerankQuery, docs); err != nil {
+				p.log.Warn("rerank failed, keeping deterministic order", "error", err)
+			} else {
+				score.ApplyRerank(results, scores, sc)
+			}
+		}
+	}
 
 	out := RankResult{Results: results, Duration: time.Since(started)}
 	for _, r := range results {
